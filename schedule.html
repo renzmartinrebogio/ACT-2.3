@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Weekly Schedule</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
+            color: #ffffff;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #2a2a2a;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            border: 2px solid #ff073a;
+        }
+        
+        h1 {
+            color: #ff073a;
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+            text-shadow: 0 0 10px #ff073a;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            font-size: 14px;
+        }
+        
+        th {
+            background-color: #ff073a;
+            color: #ffffff;
+            padding: 15px 10px;
+            text-align: center;
+            font-weight: bold;
+            border: 1px solid #cc0529;
+            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+        }
+        
+        td {
+            padding: 12px 10px;
+            text-align: center;
+            border: 1px solid #444444;
+            vertical-align: middle;
+            background-color: #333333;
+        }
+        
+        tr:nth-child(even) td {
+            background-color: #3a3a3a;
+        }
+        
+        tr:hover td {
+            background-color: #404040;
+            box-shadow: inset 0 0 10px rgba(255, 7, 58, 0.1);
+        }
+        
+        .time-slot {
+            font-weight: bold;
+            background-color: #1a1a1a !important;
+            color: #ff073a;
+            width: 120px;
+            text-shadow: 0 0 5px #ff073a;
+        }
+        
+        .subject {
+            font-weight: bold;
+            color: #ff073a;
+        }
+        
+        .room {
+            color: #999999;
+            font-style: italic;
+        }
+        
+        .break {
+            background-color: #4a4a00 !important;
+            color: #ffff99;
+            font-style: italic;
+        }
+        
+        .free {
+            background-color: #004a00 !important;
+            color: #99ff99;
+            font-style: italic;
+        }
+        
+        .schedule-notes {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #333333;
+            border-radius: 5px;
+            border: 1px solid #ff073a;
+        }
+        
+        .schedule-notes h3 {
+            color: #ff073a;
+            margin-bottom: 15px;
+            text-shadow: 0 0 5px #ff073a;
+        }
+        
+        .schedule-notes ul {
+            color: #cccccc;
+            line-height: 1.6;
+        }
+        
+        .schedule-notes li {
+            margin-bottom: 8px;
+        }
+        
+        .schedule-notes strong {
+            color: #ff073a;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 15px;
+            }
+            
+            table {
+                font-size: 12px;
+            }
+            
+            th, td {
+                padding: 8px 5px;
+            }
+            
+            .time-slot {
+                width: 80px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📅 Weekly Class Schedule</h1>
+        
+        <table>
+            <thead>
+                <tr>
+                    <th>Time</th>
+                    <th>Monday</th>
+                    <th>Tuesday</th>
+                    <th>Wednesday</th>
+                    <th>Thursday</th>
+                    <th>Friday</th>
+                    <th>Saturday</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="time-slot">7:00 - 8:00 AM</td>
+                    <td class="subject">Computer Networks<br><span class="room">Room 301</span></td>
+                    <td class="free">Free Period</td>
+                    <td class="subject">Database Systems<br><span class="room">Lab 204</span></td>
+                    <td class="subject">Software Engineering<br><span class="room">Room 205</span></td>
+                    <td class="subject">Web Development<br><span class="room">Lab 301</span></td>
+                    <td class="free">Free Period</td>
+                </tr>
+                <tr>
+                    <td class="time-slot">8:00 - 9:00 AM</td>
+                    <td class="subject">Computer Networks<br><span class="room">Room 301</span></td>
+                    <td class="subject">Data Structures<br><span class="room">Room 203</span></td>
+                    <td class="subject">Database Systems<br><span class="room">Lab 204</span></td>
+                    <td class="subject">Software Engineering<br><span class="room">Room 205</span></td>
+                    <td class="subject">Web Development<br><span class="room">Lab 301</span></td>
+                    <td class="subject">Mobile Development<br><span class="room">Lab 302</span></td>
+                </tr>
+                <tr>
+                    <td class="time-slot">9:00 - 10:00 AM</td>
+                    <td class="subject">Mathematics<br><span class="room">Room 101</span></td>
+                    <td class="subject">Data Structures<br><span class="room">Room 203</span></td>
+                    <td class="subject">Operating Systems<br><span class="room">Room 304</span></td>
+                    <td class="subject">Computer Architecture<br><span class="room">Room 206</span></td>
+                    <td class="subject">Project Management<br><span class="room">Room 302</span></td>
+                    <td class="subject">Mobile Development<br><span class="room">Lab 302</span></td>
+                </tr>
+                <tr>
+                    <td class="time-slot">10:00 - 10:30 AM</td>
+                    <td class="break" colspan="6">☕ Morning Break</td>
+                </tr>
+                <tr>
+                    <td class="time-slot">10:30 - 11:30 AM</td>
+                    <td class="subject">Mathematics<br><span class="room">Room 101</span></td>
+                    <td class="subject">Algorithms<br><span class="room">Room 202</span></td>
+                    <td class="subject">Operating Systems<br><span class="room">Room 304</span></td>
+                    <td class="subject">Computer Architecture<br><span class="room">Room 206</span></td>
+                    <td class="subject">Project Management<br><span class="room">Room 302</span></td>
+                    <td class="subject">Ethics in Technology<br><span class="room">Room 105</span></td>
+                </tr>
+                <tr>
+                    <td class="time-slot">11:30 - 12:30 PM</td>
+                    <td class="subject">Programming Lab<br><span class="room">Lab 201</span></td>
+                    <td class="subject">Algorithms<br><span class="room">Room 202</span></td>
+                    <td class="subject">System Analysis<br><span class="room">Room 305</span></td>
+                    <td class="subject">Digital Logic<br><span class="room">Lab 205</span></td>
+                    <td class="free">Free Period</td>
+                    <td class="subject">Ethics in Technology<br><span class="room">Room 105</span></td>
+                </tr>
+                <tr>
+                    <td class="time-slot">12:30 - 1:30 PM</td>
+                    <td class="break" colspan="6">🍽️ Lunch Break</td>
+                </tr>
+                <tr>
+                    <td class="time-slot">1:30 - 2:30 PM</td>
+                    <td class="subject">Programming Lab<br><span class="room">Lab 201</span></td>
+                    <td class="subject">Circuit Analysis<br><span class="room">Room 303</span></td>
+                    <td class="subject">System Analysis<br><span class="room">Room 305</span></td>
+                    <td class="subject">Digital Logic<br><span class="room">Lab 205</span></td>
+                    <td class="subject">Thesis Writing<br><span class="room">Room 401</span></td>
+                    <td class="free">Free Period</td>
+                </tr>
+                <tr>
+                    <td class="time-slot">2:30 - 3:30 PM</td>
+                    <td class="subject">Physics<br><span class="room">Room 102</span></td>
+                    <td class="subject">Circuit Analysis<br><span class="room">Room 303</span></td>
+                    <td class="subject">Computer Graphics<br><span class="room">Lab 306</span></td>
+                    <td class="subject">Microprocessors<br><span class="room">Lab 207</span></td>
+                    <td class="subject">Thesis Writing<br><span class="room">Room 401</span></td>
+                    <td class="free">Study Time</td>
+                </tr>
+                <tr>
+                    <td class="time-slot">3:30 - 4:30 PM</td>
+                    <td class="subject">Physics<br><span class="room">Room 102</span></td>
+                    <td class="subject">English<br><span class="room">Room 104</span></td>
+                    <td class="subject">Computer Graphics<br><span class="room">Lab 306</span></td>
+                    <td class="subject">Microprocessors<br><span class="room">Lab 207</span></td>
+                    <td class="free">Free Period</td>
+                    <td class="free">Study Time</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="schedule-notes">
+            <h3>📚 Schedule Notes:</h3>
+            <ul>
+                <li><strong>Lab Sessions:</strong> Bring your laptop and required materials</li>
+                <li><strong>Project Meetings:</strong> Every Friday for thesis consultation</li>
+                <li><strong>Study Groups:</strong> Available during free periods</li>
+                <li><strong>Office Hours:</strong> Professors available after 4:30 PM by appointment</li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>

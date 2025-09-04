@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Banner</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 30%, #2a2a2a 70%, #ff073a 100%);
+            color: #ffffff;
+            font-family: 'Arial', sans-serif;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Geometric shapes inspired by the reference banners */
+        .geometric-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+        
+        .shape-1 {
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background: linear-gradient(45deg, rgba(255, 7, 58, 0.1), rgba(255, 7, 58, 0.3));
+            transform: rotate(45deg);
+            top: -75px;
+            right: 20%;
+            border-radius: 20px;
+            animation: float1 6s ease-in-out infinite;
+        }
+        
+        .shape-2 {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, rgba(255, 7, 58, 0.2), transparent);
+            transform: rotate(-30deg);
+            bottom: -30px;
+            left: 10%;
+            border-radius: 20px;
+            animation: float2 8s ease-in-out infinite;
+        }
+        
+        .shape-3 {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            border: 2px solid rgba(255, 7, 58, 0.4);
+            transform: rotate(60deg);
+            top: 40%;
+            right: 5%;
+            animation: rotate 12s linear infinite;
+        }
+        
+        @keyframes float1 {
+            0%, 100% { transform: rotate(45deg) translateY(0px); }
+            50% { transform: rotate(45deg) translateY(-15px); }
+        }
+        
+        @keyframes float2 {
+            0%, 100% { transform: rotate(-30deg) translateY(0px); }
+            50% { transform: rotate(-30deg) translateY(10px); }
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(60deg); }
+            to { transform: rotate(420deg); }
+        }
+        
+        /* Main content container */
+        .banner-container {
+            display: flex;
+            align-items: center;
+            min-height: 300px;
+            max-height: 400px;
+            padding: 30px 40px;
+            position: relative;
+            z-index: 10;
+            box-sizing: border-box;
+        }
+        
+        .content-left {
+            flex: 1;
+            max-width: 60%;
+            padding-right: 20px;
+        }
+        
+        .content-right {
+            flex: 0 0 40%;
+            text-align: center;
+            position: relative;
+        }
+        
+        /* Text styling */
+        .main-title {
+            font-size: 28px;
+            font-weight: bold;
+            color: #ff073a;
+            margin: 0 0 10px 0;
+            line-height: 1.1;
+            text-shadow: 0 0 15px rgba(255, 7, 58, 0.5);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+        
+        .student-title {
+            font-size: 16px;
+            color: #ffffff;
+            margin: 0 0 15px 0;
+            font-weight: normal;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .subtitle {
+            font-size: 13px;
+            color: #cccccc;
+            margin: 10px 0;
+            line-height: 1.3;
+        }
+        
+        .cta-section {
+            margin-top: 15px;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 8px 20px;
+            background: linear-gradient(45deg, #ff073a, #ff4757);
+            color: white;
+            text-decoration: none;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 10px rgba(255, 7, 58, 0.3);
+            text-transform: uppercase;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(255, 7, 58, 0.4);
+            background: linear-gradient(45deg, #ff4757, #ff073a);
+        }
+        
+        /* Tech stack icons */
+        .tech-stack {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .tech-label {
+            font-size: 10px;
+            color: #999999;
+            margin-right: 8px;
+            white-space: nowrap;
+        }
+        
+        .tech-icon {
+            width: 28px;
+            height: 28px;
+            background: rgba(255, 7, 58, 0.1);
+            border: 2px solid rgba(255, 7, 58, 0.3);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 10px;
+            font-weight: bold;
+            color: #ff073a;
+            transition: all 0.3s ease;
+            animation: pulse 3s ease-in-out infinite;
+        }
+        
+        .tech-icon:hover {
+            background: rgba(255, 7, 58, 0.2);
+            transform: scale(1.1);
+            box-shadow: 0 0 10px rgba(255, 7, 58, 0.3);
+        }
+        
+        /* Avatar/Profile section */
+        .profile-section {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100%;
+        }
+        
+        .profile-avatar {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid #ff073a;
+            box-shadow: 0 0 20px rgba(255, 7, 58, 0.4);
+            margin: 0 auto;
+            background: linear-gradient(45deg, #2a2a2a, #1a1a1a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            animation: profileGlow 3s ease-in-out infinite alternate;
+        }
+        
+        .status-badge {
+            position: absolute;
+            bottom: -5px;
+            right: 50%;
+            transform: translateX(50%);
+            background: #ff073a;
+            color: white;
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            from { text-shadow: 0 0 10px rgba(255, 7, 58, 0.5); }
+            to { text-shadow: 0 0 20px rgba(255, 7, 58, 0.8), 0 0 30px rgba(255, 7, 58, 0.6); }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.7; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+        
+        @keyframes profileGlow {
+            from { box-shadow: 0 0 15px rgba(255, 7, 58, 0.4); }
+            to { box-shadow: 0 0 25px rgba(255, 7, 58, 0.6), 0 0 35px rgba(255, 7, 58, 0.3); }
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateX(50%) translateY(0px); }
+            50% { transform: translateX(50%) translateY(-3px); }
+        }
+        
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .banner-container {
+                flex-direction: column;
+                padding: 20px;
+                text-align: center;
+                min-height: 250px;
+            }
+            
+            .content-left {
+                max-width: 100%;
+                padding-right: 0;
+                margin-bottom: 20px;
+            }
+            
+            .content-right {
+                flex: none;
+            }
+            
+            .main-title {
+                font-size: 22px;
+            }
+            
+            .student-title {
+                font-size: 14px;
+            }
+            
+            .subtitle {
+                font-size: 12px;
+            }
+            
+            .tech-stack {
+                justify-content: center;
+            }
+            
+            .profile-avatar {
+                width: 60px;
+                height: 60px;
+                font-size: 24px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .banner-container {
+                padding: 15px;
+                min-height: 200px;
+            }
+            
+            .main-title {
+                font-size: 18px;
+            }
+            
+            .tech-icon {
+                width: 24px;
+                height: 24px;
+                font-size: 9px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="geometric-bg">
+        <div class="shape-1"></div>
+        <div class="shape-2"></div>
+        <div class="shape-3"></div>
+    </div>
+    
+    <div class="banner-container">
+        <div class="content-left">
+            <h1 class="main-title">
+                RENZ MARTIN V. REBOGIO
+            </h1>
+            <h2 class="student-title">
+                Computer Engineering Student
+            </h2>
+            <p class="subtitle">
+                Passionate about creating innovative web solutions and mobile applications 
+                using cutting-edge technologies. Aspiring full-stack developer with expertise 
+                in modern development practices and emerging technologies.
+            </p>
+            
+            <div class="cta-section">
+                <a href="#" class="cta-button" onclick="parent.frames['navigation'].document.querySelector('a[href=\'resume.html\']').click()">
+                    View My Portfolio
+                </a>
+            </div>
+            
+            <div class="tech-stack">
+                <span class="tech-label">TECH STACK:</span>
+                <div class="tech-icon">JS</div>
+                <div class="tech-icon">⚛️</div>
+                <div class="tech-icon">🐍</div>
+                <div class="tech-icon">⚡</div>
+                <div class="tech-icon">🛠️</div>
+            </div>
+        </div>
+        
+        <div class="content-right">
+            <div class="profile-section">
+                <div class="profile-avatar">
+                    👨‍💻
+                </div>
+                <div class="status-badge">Available</div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
