@@ -1,253 +1,634 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Weekly Schedule</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Engineering Student - Full Week Schedule</title>
     <style>
         body {
             font-family: Arial, sans-serif;
             margin: 0;
             padding: 20px;
-            background: linear-gradient(135deg, #0d0d0d 0%, #1a1a1a 100%);
-            color: #ffffff;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            color: #343a40;
             min-height: 100vh;
         }
         
         .container {
-            max-width: 1000px;
+            max-width: 1200px;
             margin: 0 auto;
-            background: #2a2a2a;
+            background: #ffffff;
             padding: 30px;
             border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
-            border: 2px solid #ff073a;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid #dc3545;
         }
         
         h1 {
-            color: #ff073a;
+            color: #dc3545;
             text-align: center;
-            margin-bottom: 30px;
+            margin-bottom: 20px;
             font-size: 2.5em;
-            text-shadow: 0 0 10px #ff073a;
+            text-shadow: 0 2px 4px rgba(220, 53, 69, 0.1);
         }
         
-        table {
+        p {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #495057;
+        }
+
+        /* Main table styling */
+        .schedule-table {
             width: 100%;
             border-collapse: collapse;
-            margin: 20px 0;
+            margin: 0 auto;
             font-size: 14px;
         }
         
-        th {
-            background-color: #ff073a;
+        /* Header styling */
+        .schedule-table th {
+            background-color: #dc3545;
             color: #ffffff;
-            padding: 15px 10px;
+            padding: 12px 8px;
             text-align: center;
             font-weight: bold;
-            border: 1px solid #cc0529;
-            text-shadow: 0 0 5px rgba(0,0,0,0.5);
+            border: 1px solid #c82333;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.2);
         }
         
-        td {
-            padding: 12px 10px;
+        /* Time column styling */
+        .time-cell {
+            background-color: #f8f9fa !important;
+            font-weight: bold;
             text-align: center;
-            border: 1px solid #444444;
+            padding: 8px;
+            border: 1px solid #dee2e6;
+            width: 80px;
+            color: #dc3545;
+            text-shadow: 0 1px 2px rgba(220, 53, 69, 0.1);
+        }
+        
+        /* Regular schedule cells */
+        .schedule-cell {
+            padding: 8px;
+            text-align: center;
+            border: 1px solid #dee2e6;
             vertical-align: middle;
-            background-color: #333333;
+            background-color: #ffffff;
+            color: #343a40;
         }
         
-        tr:nth-child(even) td {
-            background-color: #3a3a3a;
+        tr:nth-child(even) .schedule-cell {
+            background-color: #f8f9fa;
         }
         
-        tr:hover td {
-            background-color: #404040;
-            box-shadow: inset 0 0 10px rgba(255, 7, 58, 0.1);
+        tr:hover .schedule-cell {
+            background-color: #e9ecef;
+            box-shadow: inset 0 0 10px rgba(220, 53, 69, 0.05);
         }
-        
-        .time-slot {
+
+        /* Different styling for different types of activities */
+        .lecture {
+            background-color: #f8d7da !important;
+            color: #721c24;
             font-weight: bold;
-            background-color: #1a1a1a !important;
-            color: #ff073a;
-            width: 120px;
-            text-shadow: 0 0 5px #ff073a;
+            border-left: 4px solid #dc3545;
         }
-        
-        .subject {
-            font-weight: bold;
-            color: #ff073a;
-        }
-        
-        .room {
-            color: #999999;
+
+        .thesis {
+            background-color: #fff3cd !important;
+            color: #856404;
             font-style: italic;
+            border-left: 4px solid #ffc107;
         }
-        
+
+        .project {
+            background-color: #d1ecf1 !important;
+            color: #0c5460;
+            font-style: italic;
+            border-left: 4px solid #17a2b8;
+        }
+
         .break {
-            background-color: #4a4a00 !important;
-            color: #ffff99;
+            background-color: #d4edda !important;
+            color: #155724;
             font-style: italic;
+            border-left: 4px solid #28a745;
         }
-        
+
         .free {
-            background-color: #004a00 !important;
-            color: #99ff99;
+            background-color: #f8f9fa !important;
+            color: #6c757d;
             font-style: italic;
+            border-left: 4px solid #6c757d;
+        }
+
+        
+        /* Nested table for activity details */
+        .activity-details {
+            width: 100%;
+            border-collapse: collapse;
         }
         
-        .schedule-notes {
+        .activity-details td {
+            padding: 2px 4px;
+            border: none;
+            font-size: 0.85em;
+        }
+        
+        .activity-title {
+            font-weight: bold;
+            color: inherit;
+        }
+        
+        .activity-type {
+            font-style: italic;
+            color: inherit;
+            opacity: 0.8;
+        }
+
+        /* Legend */
+        .legend {
             margin-top: 30px;
-            padding: 20px;
-            background-color: #333333;
-            border-radius: 5px;
-            border: 1px solid #ff073a;
+            text-align: center;
         }
-        
-        .schedule-notes h3 {
-            color: #ff073a;
+
+        .legend h3 {
+            color: #dc3545;
+            text-shadow: 0 1px 2px rgba(220, 53, 69, 0.1);
             margin-bottom: 15px;
-            text-shadow: 0 0 5px #ff073a;
         }
-        
-        .schedule-notes ul {
-            color: #cccccc;
-            line-height: 1.6;
+
+        .legend table {
+            margin: 0 auto;
+            border-collapse: collapse;
         }
-        
-        .schedule-notes li {
-            margin-bottom: 8px;
-        }
-        
-        .schedule-notes strong {
-            color: #ff073a;
-        }
-        
-        @media (max-width: 768px) {
-            .container {
-                padding: 15px;
-            }
-            
-            table {
-                font-size: 12px;
-            }
-            
-            th, td {
-                padding: 8px 5px;
-            }
-            
-            .time-slot {
-                width: 80px;
-            }
+
+        .legend td {
+            padding: 8px 16px;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
         }
     </style>
 </head>
 <body>
     <div class="container">
-        <h1>📅 Weekly Class Schedule</h1>
+        <h1>Full Week Schedule</h1>
+        <p><strong>Monday to Sunday | 8:00 AM - 5:00 PM</strong></p>
+    
+        <!-- Main Schedule Table -->
+    <table class="schedule-table">
+        <thead>
+            <tr>
+                <th>Time</th>
+                <th>Monday</th>
+                <th>Tuesday</th>
+                <th>Wednesday</th>
+                <th>Thursday</th>
+                <th>Friday</th>
+                <th>Saturday</th>
+                <th>Sunday</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- 8:00 AM Row -->
+            <tr>
+                <td class="time-cell">8:00</td>
+                <td class="schedule-cell lecture" rowspan="2" colspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Computer Architecture and Organization</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(8:00 - 9:30 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td class="schedule-cell thesis" rowspan="4">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Thesis Work</td>
+                        </tr>
+
+                        <tr>
+                            <td>(8:00 - 11:00 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell lecture" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Digital Signal Processing</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(8:00 - 9:30 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell free" rowspan="1">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell project" rowspan="4">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Development</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Project</td>
+                        </tr>
+                        <tr>
+                            <td>(8:00 - 11:00 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell free" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 9:00 AM Row -->
+            <tr>
+                <td class="time-cell">9:00</td>
+                <!-- Monday: Computer Networks continues -->
+                <!-- Tuesday: Software Engineering continues -->
+                <!-- Wednesday: Thesis Work continues -->
+                <!-- Thursday: Machine Learning continues -->
+                <td class="schedule-cell project" rowspan="3">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Development</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Project</td>
+                        </tr>
+                        <tr>
+                            <td>(9:00 - 11:00 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <!-- Saturday: Web Development continues -->
+                <!-- Sunday: Portfolio continues -->
+            </tr>
+            
+            <!-- 9:30 AM Row -->
+            <tr>
+                <td class="time-cell">9:30</td>
+                <td class="schedule-cell lecture" rowspan="2" colspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Computer Networks and Security</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(9:30 - 11:00 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td class="schedule-cell lecture" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Embedded Systems 2</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(9:30 - 11:00 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                
+                <td class="schedule-cell project" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Progress Check</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Project</td>
+                        </tr>
+                        <tr>
+                            <td>(9:30 - 11:00 AM)</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 10:00 AM Row -->
+            <tr>
+                <td class="time-cell">10:00</td>
+                <!-- Monday: DSP continues -->
+                <!-- Tuesday: Database continues -->
+                <!-- Wednesday: Literature Review continues -->
+                <!-- Thursday: Computer Architecture continues -->
+                
+                <!-- Saturday: E-commerce continues -->
+                
+            </tr>
+            
+            <!-- 11:00 AM Row - LUNCH BREAK -->
+            <tr>
+                <td class="time-cell">11:00</td>
+                <td class="schedule-cell break" colspan="7">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Lunch Break</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">11:00 AM - 12:00 PM</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 12:00 PM Row -->
+            <tr>
+                <td class="time-cell">12:00</td>
+                <td class="schedule-cell lecture" rowspan="2" colspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Computer Architecture and Organization</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(12:00 - 1:30 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td class="schedule-cell free">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell lecture" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">CpE Practice and Design 2</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(12:00 - 1:30 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell free">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell thesis" rowspan="8">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Thesis Work</td>
+                        </tr>
+                        <tr>
+                            <td>(12:00 - 5:00 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell free" rowspan="4">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 1:00 PM Row -->
+            <tr>
+                <td class="time-cell">1:00</td>
+                <!-- Monday: Embedded Systems continues -->
+                <!-- Tuesday: Computer Vision continues -->
+                <td class="schedule-cell thesis" rowspan="7">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Thesis Work</td>
+                        </tr>
+                        <tr>
+                            <td>(1:00 - 5:00 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <!-- Thursday: Professional Ethics continues -->
+                <td class="schedule-cell project" rowspan="7">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Development</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Project</td>
+                        </tr>
+                        <tr>
+                            <td>(1:00 - 5:00 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+                <!-- Saturday: Thesis Implementation continues -->
+                
+            </tr>
+            
+            <!-- 1:30 PM Row -->
+            <tr>
+                <td class="time-cell">1:30</td>
+                <td class="schedule-cell free" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell free" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td class="schedule-cell free" rowspan="2"">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                
         
-        <table>
-            <thead>
+            </tr>
+            
+            <!-- 2:00 PM Row -->
+            <tr>
+                <td class="time-cell">2:00</td>
+                <!-- Monday: Vacant continues -->
+                <!-- Tuesday: Vacant continues -->
+                <!-- Wednesday: API Development continues -->
+                <!-- Thursday: Vacant continues -->
+
+                <!-- Saturday: Documentation continues -->
+                
+            </tr>
+            
+            <!-- 3:00 PM Row -->
+            <tr>
+                <td class="time-cell">3:00</td>
+                <td class="schedule-cell lecture" rowspan="2" colspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Computer Networks and Security</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(3:00 - 4:30 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+
+                <td class="schedule-cell lecture" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Embedded Systems 3</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Lecture</td>
+                        </tr>
+                        <tr>
+                            <td>(3:00 - 4:30 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+                
+            
+                <td class="schedule-cell project">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Next Week Planning</td>
+                        </tr>
+                        <tr>
+                            <td class="activity-type">Project</td>
+                        </tr>
+                        <tr>
+                            <td>(2:00-3:00 PM)</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 4:00 PM Row -->
+            <tr>
+                <td class="time-cell">4:00</td>
+                <!-- Monday: Network Security continues -->
+                <!-- Tuesday: System Design continues -->
+                <!-- Wednesday: DevOps continues -->
+                <!-- Thursday: Capstone continues -->
+                
+                <!-- Saturday: JS Frameworks continues -->
+                <td class="schedule-cell free">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 4:30 PM Row -->
+            <tr>
+                <td class="time-cell">4:30</td>
+                <td class="schedule-cell free" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                <td class="schedule-cell free" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td class="schedule-cell free" rowspan="2">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+                
+                <td class="schedule-cell free">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+            
+            <!-- 5:00 PM Row -->
+            <tr>
+                <td class="time-cell">5:00</td>
+                <!-- Monday: Vacant continues -->
+                <!-- Tuesday: Vacant continues -->
+                <!-- Wednesday: Thesis Meeting Prep continues -->
+                <!-- Thursday: Vacant continues -->
+                
+                <!-- Saturday: Open Source continues -->
+                <td class="schedule-cell free">
+                    <table class="activity-details">
+                        <tr>
+                            <td class="activity-title">Vacant</td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+    
+        <!-- Legend Table -->
+        <div class="legend">
+            <h3>Activity Categories</h3>
+            <table>
                 <tr>
-                    <th>Time</th>
-                    <th>Monday</th>
-                    <th>Tuesday</th>
-                    <th>Wednesday</th>
-                    <th>Thursday</th>
-                    <th>Friday</th>
-                    <th>Saturday</th>
+                    <td class="schedule-cell lecture">Lecture</td>
+                    <td class="schedule-cell thesis">Thesis Work</td>
+                    <td class="schedule-cell project">Project</td>
+                    <td class="schedule-cell break">Lunch Break</td>
+                    <td class="schedule-cell free">Vacant</td>
                 </tr>
-            </thead>
-            <tbody>
-                <tr>
-                    <td class="time-slot">7:00 - 8:00 AM</td>
-                    <td class="subject">Computer Networks<br><span class="room">Room 301</span></td>
-                    <td class="free">Free Period</td>
-                    <td class="subject">Database Systems<br><span class="room">Lab 204</span></td>
-                    <td class="subject">Software Engineering<br><span class="room">Room 205</span></td>
-                    <td class="subject">Web Development<br><span class="room">Lab 301</span></td>
-                    <td class="free">Free Period</td>
-                </tr>
-                <tr>
-                    <td class="time-slot">8:00 - 9:00 AM</td>
-                    <td class="subject">Computer Networks<br><span class="room">Room 301</span></td>
-                    <td class="subject">Data Structures<br><span class="room">Room 203</span></td>
-                    <td class="subject">Database Systems<br><span class="room">Lab 204</span></td>
-                    <td class="subject">Software Engineering<br><span class="room">Room 205</span></td>
-                    <td class="subject">Web Development<br><span class="room">Lab 301</span></td>
-                    <td class="subject">Mobile Development<br><span class="room">Lab 302</span></td>
-                </tr>
-                <tr>
-                    <td class="time-slot">9:00 - 10:00 AM</td>
-                    <td class="subject">Mathematics<br><span class="room">Room 101</span></td>
-                    <td class="subject">Data Structures<br><span class="room">Room 203</span></td>
-                    <td class="subject">Operating Systems<br><span class="room">Room 304</span></td>
-                    <td class="subject">Computer Architecture<br><span class="room">Room 206</span></td>
-                    <td class="subject">Project Management<br><span class="room">Room 302</span></td>
-                    <td class="subject">Mobile Development<br><span class="room">Lab 302</span></td>
-                </tr>
-                <tr>
-                    <td class="time-slot">10:00 - 10:30 AM</td>
-                    <td class="break" colspan="6">☕ Morning Break</td>
-                </tr>
-                <tr>
-                    <td class="time-slot">10:30 - 11:30 AM</td>
-                    <td class="subject">Mathematics<br><span class="room">Room 101</span></td>
-                    <td class="subject">Algorithms<br><span class="room">Room 202</span></td>
-                    <td class="subject">Operating Systems<br><span class="room">Room 304</span></td>
-                    <td class="subject">Computer Architecture<br><span class="room">Room 206</span></td>
-                    <td class="subject">Project Management<br><span class="room">Room 302</span></td>
-                    <td class="subject">Ethics in Technology<br><span class="room">Room 105</span></td>
-                </tr>
-                <tr>
-                    <td class="time-slot">11:30 - 12:30 PM</td>
-                    <td class="subject">Programming Lab<br><span class="room">Lab 201</span></td>
-                    <td class="subject">Algorithms<br><span class="room">Room 202</span></td>
-                    <td class="subject">System Analysis<br><span class="room">Room 305</span></td>
-                    <td class="subject">Digital Logic<br><span class="room">Lab 205</span></td>
-                    <td class="free">Free Period</td>
-                    <td class="subject">Ethics in Technology<br><span class="room">Room 105</span></td>
-                </tr>
-                <tr>
-                    <td class="time-slot">12:30 - 1:30 PM</td>
-                    <td class="break" colspan="6">🍽️ Lunch Break</td>
-                </tr>
-                <tr>
-                    <td class="time-slot">1:30 - 2:30 PM</td>
-                    <td class="subject">Programming Lab<br><span class="room">Lab 201</span></td>
-                    <td class="subject">Circuit Analysis<br><span class="room">Room 303</span></td>
-                    <td class="subject">System Analysis<br><span class="room">Room 305</span></td>
-                    <td class="subject">Digital Logic<br><span class="room">Lab 205</span></td>
-                    <td class="subject">Thesis Writing<br><span class="room">Room 401</span></td>
-                    <td class="free">Free Period</td>
-                </tr>
-                <tr>
-                    <td class="time-slot">2:30 - 3:30 PM</td>
-                    <td class="subject">Physics<br><span class="room">Room 102</span></td>
-                    <td class="subject">Circuit Analysis<br><span class="room">Room 303</span></td>
-                    <td class="subject">Computer Graphics<br><span class="room">Lab 306</span></td>
-                    <td class="subject">Microprocessors<br><span class="room">Lab 207</span></td>
-                    <td class="subject">Thesis Writing<br><span class="room">Room 401</span></td>
-                    <td class="free">Study Time</td>
-                </tr>
-                <tr>
-                    <td class="time-slot">3:30 - 4:30 PM</td>
-                    <td class="subject">Physics<br><span class="room">Room 102</span></td>
-                    <td class="subject">English<br><span class="room">Room 104</span></td>
-                    <td class="subject">Computer Graphics<br><span class="room">Lab 306</span></td>
-                    <td class="subject">Microprocessors<br><span class="room">Lab 207</span></td>
-                    <td class="free">Free Period</td>
-                    <td class="free">Study Time</td>
-                </tr>
-            </tbody>
-        </table>
-        
-        <div class="schedule-notes">
-            <h3>📚 Schedule Notes:</h3>
-            <ul>
-                <li><strong>Lab Sessions:</strong> Bring your laptop and required materials</li>
-                <li><strong>Project Meetings:</strong> Every Friday for thesis consultation</li>
-                <li><strong>Study Groups:</strong> Available during free periods</li>
-                <li><strong>Office Hours:</strong> Professors available after 4:30 PM by appointment</li>
-            </ul>
+            </table>
         </div>
     </div>
 </body>
